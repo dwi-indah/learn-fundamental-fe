@@ -1,35 +1,36 @@
-import { createContext, useCallback, useMemo, useState } from "react";
+import { createContext, useCallback, useMemo } from "react";
+import useLocalStorage from '../hooks/useLocalStorage.js';
 
 export const FavoritesContext = createContext(null);
 
 export function FavoritesProvider({children}) {
-    const [favorites, setFavorites] = useState([]);
+    const [favoriteIds, setFavoriteIds] = useLocalStorage("favoriteIds", []);
 
-    const addFavorite = useCallback((recipe) => {
-        setFavorites((prevFavorites) => {
-            const alreadyFavorite = prevFavorites.some(item => item.id === recipe.id);
+    const addFavorite = useCallback((recipeId) => {
+        setFavoriteIds((prevIds) => {
+            const alreadyFavorite = prevIds.includes(recipeId);
 
             if(alreadyFavorite) {
-                return prevFavorites;
+                return prevIds;
             }
 
-            return [...prevFavorites, recipe]
+            return [...prevIds, recipeId]
         });
     }, [])
 
     const removeFavorite = useCallback((recipeId) => {
-        setFavorites((prevFavorites) => prevFavorites.filter((recipe) => recipe.id !== recipeId))
+        setFavoriteIds((prevIds) => prevIds.filter((id) => id !== recipeId))
     }, [])
 
     const isFavorite = useCallback((recipeId) => {
-        return favorites.some((recipe) => recipe.id === recipeId);
-    }, [favorites])
+        return favoriteIds.includes(recipeId);
+    }, [favoriteIds])
     const contextValue = useMemo(() => ({
-                favorites,
+                favoriteIds,
                 addFavorite,
                 removeFavorite,
                 isFavorite
-                }), [favorites, addFavorite, removeFavorite, isFavorite]);
+                }), [favoriteIds, addFavorite, removeFavorite, isFavorite]);
             
 
     return (
