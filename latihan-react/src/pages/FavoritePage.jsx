@@ -2,9 +2,11 @@ import { useContext } from "react";
 import Header from "../components/Header";
 import RecipeCard from "../features/recipes/components/RecipeCard";
 import { FavoritesContext } from "../context/FavoritesContext";
+import useRecipes from "../features/recipes/hooks/useRecipes";
 
-function Favorites({ recipes }) {
+function Favorites() {
     const { favoriteIds } = useContext(FavoritesContext);
+    const recipes = useRecipes();
     const favoriteRecipes = recipes.filter((recipe) => favoriteIds.includes(recipe.id));
     return(
         <>

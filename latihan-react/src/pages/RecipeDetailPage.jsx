@@ -1,9 +1,11 @@
 import { useParams, useNavigate } from "react-router-dom";
 import Header from "../components/Header";
+import useRecipes from "../features/recipes/hooks/useRecipes";
 
-function RecipeDetail({ recipes }) {
+function RecipeDetail() {
     const { recipeId } = useParams();
     const navigate = useNavigate();
+    const recipes = useRecipes();
     const recipe = recipes.find((recipe) => String(recipe.id) === recipeId);
 
     return (

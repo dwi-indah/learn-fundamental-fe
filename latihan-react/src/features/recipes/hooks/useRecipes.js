@@ -1,39 +1,14 @@
-import { useCallback } from 'react';
-import useLocalStorage from '../../../hooks/useLocalStorage';
+import { useContext } from 'react';
+import { RecipesStateContext } from '../context/RecipesContext';
 
-function useRecipes(initialRecipes = []) {
-    const [recipes, setRecipes] = useLocalStorage('recipes', initialRecipes);
+function useRecipes() {
+    const context = useContext(RecipesStateContext);
 
-    const addRecipe = useCallback((newRecipe) => {
-        setRecipes((prevRecipes) => [
-            ...prevRecipes,
-            {
-                ...newRecipe,
-                name: typeof newRecipe.name === 'string' ? newRecipe.name : String(newRecipe.name || ""),
-                servings: Number(newRecipe.servings) || 1,
-                category: String(newRecipe.category || "Uncategorized"),
-            },
-        ]);
-    }, []);
+    if (!context) {
+        throw new Error("useRecipes must be used within RecipesProvider");
+    }
 
-    const updateRecipe = useCallback((recipeId, newServings) => {
-        setRecipes((prevRecipes) =>
-            prevRecipes.map((recipe) =>
-                recipe.id === recipeId ? { ...recipe, servings: newServings } : recipe
-            )
-        );
-    }, []);
-
-    const deleteRecipe = useCallback((recipeId) => {
-        setRecipes((prevRecipes) => prevRecipes.filter((recipe) => recipe.id !== recipeId));
-    }, []);
-
-    return {
-        recipes,
-        addRecipe,
-        updateRecipe,
-        deleteRecipe,
-    };
+    return context;
 }
 
 export default useRecipes;
