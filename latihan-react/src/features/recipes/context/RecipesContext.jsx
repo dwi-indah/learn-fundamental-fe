@@ -2,7 +2,21 @@ import { createContext, useCallback, useMemo } from "react";
 import useLocalStorage from "../../../hooks/useLocalStorage";
 
 const defaultRecipes = [
-    { id: 1, name: "Chicken Soup", servings: 2, category: "Soup" },
+    {
+        id: 1,
+        name: "Chicken Soup",
+        servings: 2,
+        category: "Soup",
+        ingredients: [
+            "Chicken",
+            "Carrot",
+            "Onion"
+        ],
+        instructions: [
+            "Boil water",
+            "Add chicken and vegetables"
+        ]
+    },
     { id: 2, name: "Vegetable Salad", servings: 2, category: "Salad" },
     { id: 3, name: "Tofu Soup", servings: 4, category: "Soup" },
     { id: 4, name: "Fried Rice", servings: 3, category: "Rice" },
